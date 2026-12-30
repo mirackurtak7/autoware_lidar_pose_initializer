@@ -1,0 +1,61 @@
+autoware_system_design_format: 0.3.0
+
+# node information
+name: LidarPoseInitializer.node
+
+package:
+  name: autoware_lidar_pose_initializer
+  provider: autoware
+
+launch:
+  plugin: autoware::lidar_pose_initializer::LidarPoseInitializer
+  executable: autoware_lidar_pose_initializer_node
+
+# interfaces
+subscribers:
+  - name: pointcloud
+    message_type: sensor_msgs/msg/PointCloud2
+    remap_target: ~/input/pointcloud
+  - name: vector_map
+    message_type: autoware_map_msgs/msg/LaneletMapBin
+    remap_target: ~/input/vector_map
+  - name: initialization_state
+    message_type: autoware_adapi_v1_msgs/msg/LocalizationInitializationState
+    remap_target: ~/input/initialization_state
+  - name: twist
+    message_type: geometry_msgs/msg/TwistWithCovarianceStamped
+    remap_target: ~/input/twist
+
+publishers:
+  - name: diagnostics
+    message_type: diagnostic_msgs/msg/DiagnosticArray
+    global: /diagnostics
+
+servers:
+  - name: start
+    message_type: std_srvs/srv/Trigger
+    remap_target: ~/start
+
+clients:
+  - name: partial_map_load
+    message_type: autoware_map_msgs/srv/GetPartialPointCloudMap
+    remap_target: ~/partial_map_load
+  - name: initialize
+    message_type: autoware_localization_msgs/srv/InitializeLocalization
+    remap_target: ~/initialize
+
+# parameters
+param_files:
+  - name: lidar_pose_initializer_param
+    default: config/lidar_pose_initializer.param.yaml
+    schema: schema/lidar_pose_initializer.schema.json
+
+param_values: []
+
+# processes
+processes:
+  - name: search
+    trigger_conditions:
+      - on_input: start
+    outcomes:
+      - to_output: diagnostics

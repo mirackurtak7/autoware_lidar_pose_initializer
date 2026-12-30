@@ -1,0 +1,5 @@
+<library path="autoware_lidar_pose_initializer_rviz_plugin">
+  <class name="autoware_lidar_pose_initializer/LidarPoseInitializerPanel" type="autoware::lidar_pose_initializer::LidarPoseInitializerPanel" base_class_type="rviz_common::Panel">
+    <description>Searches the pose of the standing vehicle with the lidar and compares it with GNSS.</description>
+  </class>
+</library>

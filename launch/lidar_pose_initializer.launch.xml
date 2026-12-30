@@ -1,0 +1,19 @@
+<launch>
+  <arg name="param_file" default="$(find-pkg-share autoware_lidar_pose_initializer)/config/lidar_pose_initializer.param.yaml"/>
+  <arg name="input_pointcloud" default="/sensing/lidar/concatenated/pointcloud" description="the full scan, not the downsampled one"/>
+  <arg name="input_twist" default="/sensing/vehicle_velocity_converter/twist_with_covariance" description="velocity of the vehicle: no search while it moves"/>
+  <arg name="search_at_start" default="true" description="false: search only when ~/start is called"/>
+  <arg name="keep_map" default="false" description="true: keep the map in memory between two searches"/>
+
+  <node pkg="autoware_lidar_pose_initializer" exec="autoware_lidar_pose_initializer_node" name="lidar_pose_initializer" output="both">
+    <param from="$(var param_file)"/>
+    <param name="search_at_start" value="$(var search_at_start)"/>
+    <param name="keep_map" value="$(var keep_map)"/>
+    <remap from="~/input/pointcloud" to="$(var input_pointcloud)"/>
+    <remap from="~/input/vector_map" to="/map/vector_map"/>
+    <remap from="~/input/initialization_state" to="/localization/initialization_state"/>
+    <remap from="~/input/twist" to="$(var input_twist)"/>
+    <remap from="~/partial_map_load" to="/map/get_partial_pointcloud_map"/>
+    <remap from="~/initialize" to="/localization/initialize"/>
+  </node>
+</launch>

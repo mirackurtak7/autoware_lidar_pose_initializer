@@ -1,0 +1,122 @@
+/**:
+  ros__parameters:
+    map_frame: map
+    base_frame: base_link
+
+    # Where to search
+    search_radius: 5.0
+    lane_spacing: 3.5
+    level_height: 2.0
+
+    # How far the scan is used. With little structure near the vehicle, and at every second attempt,
+    # the far ranges are used. They take longer.
+    near:
+      scan_range: 40.0
+      coarse_range: 25.0
+      min_directions: 12
+      min_height: 1.0
+      min_points: 5
+    far:
+      scan_range: 80.0
+      coarse_range: 50.0
+
+    # When a pose is accepted
+    min_overlap: 0.6
+    min_rival_ratio: 1.3
+    min_unexplained: 0.05
+    same_pose_distance: 0.5
+    same_pose_yaw: 5.0
+    inlier_distance: 0.0
+    inlier_spacing_ratio: 1.4
+    inlier_distance_min: 0.1
+
+    # The search only runs while the vehicle stands
+    stop_check:
+      enabled: true
+      max_speed: 0.05
+      duration: 1.0
+      timeout: 1.0
+
+    # When to search
+    search_at_start: true
+    keep_map: false
+    max_attempts: 3
+    retry_interval: 5.0
+    pointcloud_timeout: 1.0
+    map_timeout: 60.0
+    initialize_timeout: 30.0
+    initialized_timeout: 5.0
+    other_initialization_timeout: 60.0
+
+    # Matching. Speed and accuracy were measured with these values.
+    matching:
+      threads: 3
+
+      # Preparation of the scan
+      voxel: 0.3
+      floor_height: 0.3
+      floor_cell: 1.0
+      object_range: 25.0
+      object_cell: 0.5
+      object_length: 8.0
+      object_width: 3.0
+      object_height: 3.2
+      level_range: 10.0
+      level_distance: 0.1
+      level_share: 0.4
+      level_tilt_min: 2.0
+      level_tilt_max: 15.0
+      fine_points: 1500
+      floor_points: 500
+      min_scan_points: 50
+      min_map_points: 100
+      spacing_samples: 2000
+
+      # Coarse search on a grid
+      cell: 0.4
+      yaw_step: 4.0
+      search_depth: 0.2
+      height_steps: 4
+      slope_range: 3.0
+      slope_step: 0.02
+      sigma: 0.4
+      blur_cells: 2
+      position_step: 2
+      block: 40.0
+      screening_points: 30
+      screened_positions: 200
+      middle_points: 150
+      middle_positions: 30
+      coarse_points: 600
+      kept_positions: 8
+
+      # Rays: at a wrong place the lidar looks through walls and trees of the map
+      block_starts: 8
+      viewpoint_height: 1.9
+      ray_range: 25.0
+      ray_margin: 1.0
+      ray_weight: 2.0
+
+      # Alignment of the best results
+      icp_starts: 100
+      icp_starts_confirm: 20
+      start_fit: 0.3
+      start_ray_weight: 0.5
+      start_distance: 0.9
+      start_yaw: 9.0
+      icp_iterations: 25
+      icp_gate_first: 1.0
+      icp_gate_last: 0.3
+      min_icp_points: 20
+      plane_points: 4000
+      plane_neighbours: 8
+      plane_reach: 1.2
+      plane_iterations: 20
+      plane_gate_first: 0.5
+      plane_gate_last: 0.15
+      plane_softness: 0.05
+      plane_max_move: 0.5
+      nudge: 0.5
+      nudge_rounds: 6
+      rival_distance: 2.0
+      rival_yaw: 10.0
